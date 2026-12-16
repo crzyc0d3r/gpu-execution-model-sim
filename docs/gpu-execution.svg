@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="639" height="732" viewBox="0 0 639 732" role="img" aria-labelledby="title description">
+  <title id="title">How blocks, warps and lanes map onto GPU execution resources.</title>
+  <desc id="description">Kernel launch → Grid. Grid → Thread blocks. Thread blocks → Warps of 32 threads. Warps of 32 threads → Lanes. Thread blocks → Streaming multiprocessors (Assigned to). Warps of 32 threads → Warp schedulers. Streaming multiprocessors → Warp schedulers. Warp schedulers → Compute units.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="637" height="730" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M279,68.29 C279,78.43 279,89.77 279,100.66" class="edge-bg"/><path d="M279,68.29 C279,78.43 279,89.77 279,100.66" class="edge"/><polygon class="arrow" points="282.61,100.32 279,110.62 275.4,100.32"/></g>
+    <g class="gray"><path d="M279,183.29 C279,193.43 279,204.77 279,215.65" class="edge-bg"/><path d="M279,183.29 C279,193.43 279,204.77 279,215.65" class="edge"/><polygon class="arrow" points="282.61,215.31 279,225.61 275.4,215.31"/></g>
+    <g class="gray"><path d="M245.04,298.28 C222.94,319.95 193.88,348.44 170,371.85" class="edge-bg"/><path d="M245.04,298.28 C222.94,319.95 193.88,348.44 170,371.85" class="edge"/><polygon class="arrow" points="172.81,374.14 162.94,378.78 167.77,368.99"/></g>
+    <g class="gray"><path d="M126,450.28 C126,460.42 126,471.77 126,482.65" class="edge-bg"/><path d="M126,450.28 C126,460.42 126,471.77 126,482.65" class="edge"/><polygon class="arrow" points="129.61,482.31 126,492.61 122.4,482.31"/></g>
+    <g class="gray"><path d="M313.18,298.28 C335.43,319.95 364.68,348.44 388.71,371.85" class="edge-bg"/><path d="M313.18,298.28 C335.43,319.95 364.68,348.44 388.71,371.85" class="edge"/><polygon class="arrow" points="390.97,369.02 395.83,378.79 385.94,374.18"/></g>
+    <g class="gray"><path d="M202.36,450.43 C231.48,463.19 264.93,477.84 295.12,491.06" class="edge-bg"/><path d="M202.36,450.43 C231.48,463.19 264.93,477.84 295.12,491.06" class="edge"/><polygon class="arrow" points="296.24,487.61 304.23,495.05 293.35,494.22"/></g>
+    <g class="gray"><path d="M418.56,450.28 C414.02,460.76 408.91,472.53 404.05,483.74" class="edge-bg"/><path d="M418.56,450.28 C414.02,460.76 408.91,472.53 404.05,483.74" class="edge"/><polygon class="arrow" points="407.47,484.91 400.07,492.93 400.86,482.05"/></g>
+    <g class="gray"><path d="M384,565.28 C384,575.42 384,586.76 384,597.64" class="edge-bg"/><path d="M384,565.28 C384,575.42 384,586.76 384,597.64" class="edge"/><polygon class="arrow" points="387.61,597.3 384,607.6 380.4,597.3"/></g>
+    <g class="ink"><rect class="node" x="182" y="0" width="194" height="68" rx="14"/><circle class="well" cx="213" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(199.8,20.8) scale(.55)"/><text x="300" y="40" class="main">Kernel launch</text></g>
+    <g class="green"><rect class="node" x="206" y="114.99" width="146" height="68" rx="14"/><circle class="well" cx="237" cy="148.99" r="20"/><use xlink:href="#i-grid" transform="translate(223.8,135.79) scale(.55)"/><text x="300" y="154.99" class="main">Grid</text></g>
+    <g class="violet"><rect class="node" x="180.5" y="229.99" width="197" height="68" rx="14"/><circle class="well" cx="211.5" cy="263.99" r="20"/><use xlink:href="#i-chip" transform="translate(198.3,250.79) scale(.55)"/><text x="300" y="269.99" class="main">Thread blocks</text></g>
+    <g class="violet"><rect class="node" x="0" y="381.99" width="252" height="68" rx="14"/><circle class="well" cx="31" cy="415.99" r="20"/><use xlink:href="#i-chip" transform="translate(17.8,402.79) scale(.55)"/><text x="147" y="421.99" class="main">Warps of 32 threads</text></g>
+    <g class="green"><rect class="node" x="53" y="496.98" width="146" height="68" rx="14"/><circle class="well" cx="84" cy="530.98" r="20"/><use xlink:href="#i-check" transform="translate(70.8,517.78) scale(.55)"/><text x="147" y="536.98" class="main">Lanes</text></g>
+    <g class="green"><rect class="node" x="279" y="381.99" width="308" height="68" rx="14"/><circle class="well" cx="310" cy="415.99" r="20"/><use xlink:href="#i-wave" transform="translate(296.8,402.79) scale(.55)"/><text x="454" y="421.99" class="main">Streaming multiprocessors</text></g>
+    <g class="violet"><rect class="node" x="274" y="496.98" width="220" height="68" rx="14"/><circle class="well" cx="305" cy="530.98" r="20"/><use xlink:href="#i-clock" transform="translate(291.8,517.78) scale(.55)"/><text x="405" y="536.98" class="main">Warp schedulers</text></g>
+    <g class="green"><rect class="node" x="282" y="611.98" width="204" height="68" rx="14"/><circle class="well" cx="313" cy="645.98" r="20"/><use xlink:href="#i-check" transform="translate(299.8,632.78) scale(.55)"/><text x="405" y="651.98" class="main">Compute units</text></g>
+    <g class="gray"><rect class="pill" x="378.32" y="324.99" width="113" height="30" rx="10"/><text x="434.82" y="345.59" class="badge">Assigned to</text></g>
+  </g>
+</svg>
