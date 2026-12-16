@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="830" height="774" viewBox="0 0 830 774" role="img" aria-labelledby="title description">
+  <title id="title">GPU execution model simulator · Architecture and data flow</title>
+  <desc id="description">KernelLaunch grid × block → grid of blocks. grid of blocks → warps of 32 lanes coord / lane utilization. hardware.py SMSpec / GPUSpec (a100-like, toy) → occupancy.py blocks per SM, limiter, waves, Little's law. KernelLaunch grid × block → occupancy.py blocks per SM, limiter, waves, Little's law. warps of 32 lanes coord / lane utilization → simt.py one warp, active mask: Alu / Branch / Loop → issues, SIMT efficiency. occupancy.py blocks per SM, limiter, waves, Little's law → scheduler.py cycle sim: block dispatcher → SMs → warp schedulers (lrr / gto, memory latency). hardware.py SMSpec / GPUSpec (a100-like, toy) → scheduler.py cycle sim: block dispatcher → SMs → warp schedulers (lrr / gto, memory latency). simt.py one warp, active mask: Alu / Branch / Loop → issues, SIMT efficiency → cli.py 5 walkthrough demos. occupancy.py blocks per SM, limiter, waves, Little's law → cli.py 5 walkthrough demos. scheduler.py cycle sim: block dispatcher → SMs → warp schedulers (lrr / gto, memory latency) → cli.py 5 walkthrough demos.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+  </defs>
+  <rect x="1" y="1" width="828" height="772" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="314" height="434.5" rx="17"/>
+    <g class="gray"><path d="M180.56,146.39 C178.48,160.66 176.08,177.12 173.89,192.19" class="edge-bg"/><path d="M180.56,146.39 C178.48,160.66 176.08,177.12 173.89,192.19" class="edge"/><polygon class="arrow" points="177.48,192.54 172.43,202.21 170.35,191.5"/></g>
+    <g class="gray"><path d="M166.53,274.79 C166.29,291.84 165.99,312.98 165.72,332.07" class="edge-bg"/><path d="M166.53,274.79 C166.29,291.84 165.99,312.98 165.72,332.07" class="edge"/><polygon class="arrow" points="169.33,331.98 165.58,342.23 162.12,331.88"/></g>
+    <g class="gray"><path d="M533.06,290.37 C526.7,300.74 519.92,311.82 513.32,322.58" class="edge-bg"/><path d="M533.06,290.37 C526.7,300.74 519.92,311.82 513.32,322.58" class="edge"/><polygon class="arrow" points="516.51,324.29 508.05,331.19 510.36,320.52"/></g>
+    <g class="gray"><path d="M228.48,146.18 C244.18,160.09 262.03,176.13 278,191 325.35,235.08 377.8,286.18 416.81,324.64" class="edge-bg"/><path d="M228.48,146.18 C244.18,160.09 262.03,176.13 278,191 325.35,235.08 377.8,286.18 416.81,324.64" class="edge"/><polygon class="arrow" points="419.34,322.07 424.14,331.88 414.27,327.2"/></g>
+    <g class="gray"><path d="M177.59,422.66 C181.94,435.5 186.98,450.37 191.97,465.11" class="edge-bg"/><path d="M177.59,422.66 C181.94,435.5 186.98,450.37 191.97,465.11" class="edge"/><polygon class="arrow" points="195.36,463.9 195.25,474.81 188.54,466.21"/></g>
+    <g class="gray"><path d="M523.24,434.49 C533.7,445.35 545,457.06 556.11,468.58" class="edge-bg"/><path d="M523.24,434.49 C533.7,445.35 545,457.06 556.11,468.58" class="edge"/><polygon class="arrow" points="558.51,465.88 563.07,475.8 553.32,470.89"/></g>
+    <g class="gray"><path d="M602.32,290.27 C611.2,303.96 619.36,319.39 624,335 636.41,376.72 636.9,425.41 634.06,464.75" class="edge-bg"/><path d="M602.32,290.27 C611.2,303.96 619.36,319.39 624,335 636.41,376.72 636.9,425.41 634.06,464.75" class="edge"/><polygon class="arrow" points="637.66,464.91 633.21,474.87 630.48,464.3"/></g>
+    <g class="gray"><path d="M307.21,601.43 C325.44,613.63 344.29,626.26 361.57,637.83" class="edge-bg"/><path d="M307.21,601.43 C325.44,613.63 344.29,626.26 361.57,637.83" class="edge"/><polygon class="arrow" points="363.43,634.74 369.98,643.47 359.42,640.73"/></g>
+    <g class="gray"><path d="M465.45,434.4 C462.52,448.74 459.47,464.47 457,479 448.2,530.75 440.28,590.24 435.13,631.57" class="edge-bg"/><path d="M465.45,434.4 C462.52,448.74 459.47,464.47 457,479 448.2,530.75 440.28,590.24 435.13,631.57" class="edge"/><polygon class="arrow" points="438.72,631.98 433.88,641.76 431.56,631.09"/></g>
+    <g class="gray"><path d="M541.02,601.43 C524.42,613.51 507.25,626.02 491.48,637.5" class="edge-bg"/><path d="M541.02,601.43 C524.42,613.51 507.25,626.02 491.48,637.5" class="edge"/><polygon class="arrow" points="493.91,640.19 483.46,643.34 489.66,634.36"/></g>
+    <rect fill="var(--cluster)" x="109.5" y="12" width="111" height="34" rx="8"/><text x="165" y="34.6" class="head">launch.py</text>
+    <g class="ink"><rect class="node" x="89.5" y="70" width="193" height="76" rx="14"/><circle class="well" cx="120.5" cy="108" r="20"/><use xlink:href="#i-grid" transform="translate(107.3,94.8) scale(.55)"/><text x="207" y="102.5" class="main">KernelLaunch</text><text x="207" y="125.5" class="sub">grid × block</text></g>
+    <g class="green"><rect class="node" x="69.5" y="206.5" width="195" height="68" rx="14"/><circle class="well" cx="100.5" cy="240.5" r="20"/><use xlink:href="#i-grid" transform="translate(87.3,227.3) scale(.55)"/><text x="188" y="246.5" class="main">grid of blocks</text></g>
+    <g class="violet"><rect class="node" x="28.5" y="346.5" width="273" height="76" rx="14"/><circle class="well" cx="59.5" cy="384.5" r="20"/><use xlink:href="#i-chip" transform="translate(46.3,371.3) scale(.55)"/><text x="186" y="379" class="main">warps of 32 lanes</text><text x="186" y="402" class="sub">coord / lane utilization</text></g>
+    <g class="ink"><rect class="node" x="441.5" y="191" width="243" height="99" rx="14"/><circle class="well" cx="472.5" cy="240.5" r="20"/><use xlink:href="#i-code" transform="translate(459.3,227.3) scale(.55)"/><text x="584" y="223.5" class="main">hardware.py</text><text x="584" y="246.5" class="sub">SMSpec / GPUSpec</text><text x="584" y="269.5" class="sub">(a100-like, toy)</text></g>
+    <g class="blue"><rect class="node" x="341.5" y="335" width="269" height="99" rx="14"/><circle class="well" cx="372.5" cy="384.5" r="20"/><use xlink:href="#i-code" transform="translate(359.3,371.3) scale(.55)"/><text x="497" y="367.5" class="main">occupancy.py</text><text x="497" y="390.5" class="sub">blocks per SM, limiter,</text><text x="497" y="413.5" class="sub">waves, Little's law</text></g>
+    <g class="blue"><rect class="node" x="72" y="479" width="290" height="122" rx="14"/><circle class="well" cx="103" cy="540" r="20"/><use xlink:href="#i-filter" transform="translate(89.8,526.8) scale(.55)"/><text x="238" y="511.5" class="main">simt.py</text><text x="238" y="534.5" class="sub">one warp, active mask:</text><text x="238" y="557.5" class="sub">Alu / Branch / Loop</text><text x="238" y="580.5" class="sub">→ issues, SIMT efficiency</text></g>
+    <g class="violet"><rect class="node" x="470.5" y="479" width="307" height="122" rx="14"/><circle class="well" cx="501.5" cy="540" r="20"/><use xlink:href="#i-clock" transform="translate(488.3,526.8) scale(.55)"/><text x="645" y="511.5" class="main">scheduler.py</text><text x="645" y="534.5" class="sub">cycle sim: block dispatcher</text><text x="645" y="557.5" class="sub">→ SMs → warp schedulers</text><text x="645" y="580.5" class="sub">(lrr / gto, memory latency)</text></g>
+    <g class="ink"><rect class="node" x="296" y="646" width="266" height="76" rx="14"/><circle class="well" cx="327" cy="684" r="20"/><use xlink:href="#i-code" transform="translate(313.8,670.8) scale(.55)"/><text x="450" y="678.5" class="main">cli.py</text><text x="450" y="701.5" class="sub">5 walkthrough demos</text></g>
+  </g>
+</svg>

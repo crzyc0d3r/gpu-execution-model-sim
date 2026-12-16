@@ -1,4 +1,4 @@
-# gpu-execution-model-sim
+# GPU execution model simulator
 
 A small, dependency-free Python model of **how a GPU organizes work**: a kernel launch becomes a grid, the grid is split into thread blocks, blocks into 32-thread warps, blocks are placed on streaming multiprocessors (SMs), and warp schedulers pick which warp issues next. Every level of that hierarchy is something you can run, print, and measure.
 
@@ -6,10 +6,7 @@ A small, dependency-free Python model of **how a GPU organizes work**: a kernel 
 
 A GPU does not run one big job. It keeps dividing the job until thousands of simple, identical operations can run side by side:
 
-```
-kernel launch → grid → thread blocks → warps (32 threads) → lanes
-                       blocks are assigned to SMs → their warps are scheduled onto compute units
-```
+![How blocks, warps and lanes map onto GPU execution resources.](docs/gpu-execution.svg)
 
 Most GPU performance advice follows from that structure, but it is hard to see on real hardware, where profilers report the *results* rather than the mechanism. This project rebuilds the mechanism at a scale where you can watch it:
 
@@ -25,21 +22,7 @@ It is a teaching model, not a performance predictor. Caches, memory bandwidth, d
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph launch["launch.py"]
-        K[KernelLaunch<br/>grid × block] --> G[grid of blocks]
-        G --> W[warps of 32 lanes<br/>coord / lane utilization]
-    end
-    HW["hardware.py<br/>SMSpec / GPUSpec<br/>(a100-like, toy)"] --> OCC
-    K --> OCC["occupancy.py<br/>blocks per SM, limiter,<br/>waves, Little's law"]
-    W --> SIMT["simt.py<br/>one warp, active mask:<br/>Alu / Branch / Loop<br/>→ issues, SIMT efficiency"]
-    OCC --> SCHED["scheduler.py<br/>cycle sim: block dispatcher<br/>→ SMs → warp schedulers<br/>(lrr / gto, memory latency)"]
-    HW --> SCHED
-    SIMT --> CLI["cli.py<br/>5 walkthrough demos"]
-    OCC --> CLI
-    SCHED --> CLI
-```
+![GPU execution model simulator · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
@@ -77,7 +60,7 @@ How the pieces fit: `launch.py` turns a launch into blocks and warps; `simt.py` 
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # optional
-pip install -r requirements.txt                     # pytest only
+python -m pip install -r requirements.txt                     # pytest only
 
 python cli.py            # all five demos (takes well under a second)
 python cli.py latency    # or one of: hierarchy, divergence, occupancy, latency, waves
